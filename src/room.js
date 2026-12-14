@@ -485,6 +485,7 @@ export function buildRoom(manager) {
     const uv = shirtGeo.attributes.uv, pos = shirtGeo.attributes.position;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, (pos.getX(i) + 0.26) / 0.52, (pos.getY(i) + 0.36) / 0.69);
     const shirtMat = new THREE.MeshPhysicalMaterial({ map: TX.jersey('OBAI', '10'), roughness: 0.75, sheen: 0.8, sheenColor: new THREE.Color('#d7ecff'), normalMap: TX.fabricNormal(12), normalScale: new THREE.Vector2(0.3, 0.3) });
+    props.shirt = shirtMat;
     mesh(shirtGeo, shirtMat, 0, 0.02, 0.028, frame);
     const fglass = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.86), M.glass);
     fglass.position.z = 0.062; frame.add(fglass);
