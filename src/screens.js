@@ -6,10 +6,11 @@ import { canvas, canvasTexture, clamp, rand, pick, nairobiTime } from './util.js
 // holding the controller his side plays sharper; goals fire callbacks so he can
 // react. When he is dancing the TV shows an audio visualiser; otherwise off.
 export function createTV(screenMesh) {
+  const matchMaterial = screenMesh.material;
   const W = 640, H = 360;
   const [c, x] = canvas(W, H);
   const tex = canvasTexture(c, { aniso: 4 });
-  screenMesh.material.map = tex; screenMesh.material.color.set('#ffffff'); screenMesh.material.needsUpdate = true;
+  matchMaterial.map = tex; matchMaterial.color.set('#ffffff'); matchMaterial.needsUpdate = true;
   const mode = { value: 'off' }; // off | game | viz | home
   const pitch = { x: 40, y: 40, w: W - 80, h: H - 80 };
   const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0 };
@@ -120,17 +121,17 @@ export function createTV(screenMesh) {
   let acc = 0;
   function update(dt) {
     if (music) {
-      screenMesh.material.color.set('#ffffff');
+      matchMaterial.color.set('#ffffff');
       if (musicDrawn !== music) drawMusic();
       avg.setRGB(0.2, 0.17, 0.16);
       return;
     }
     musicDrawn = null;
     if (mode.value === 'off') {
-      if (screenMesh.material.color.r > 0.02) { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); tex.needsUpdate = true; screenMesh.material.color.set('#000000'); avg.set(0, 0, 0); }
+      if (matchMaterial.color.r > 0.02) { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); tex.needsUpdate = true; matchMaterial.color.set('#000000'); avg.set(0, 0, 0); }
       return;
     }
-    screenMesh.material.color.set('#ffffff');
+    matchMaterial.color.set('#ffffff');
     if (mode.value === 'game') stepGame(dt);
     goalFlash = Math.max(0, goalFlash - dt);
     acc += dt;
@@ -143,7 +144,7 @@ export function createTV(screenMesh) {
   return {
     update, avg, score,
     set mode(v) { mode.value = v; }, get mode() { return music ? 'music' : mode.value; },
-    set music(v) { music = v; if (!v && mode.value === 'off') screenMesh.material.color.set('#ffffff'); }, get music() { return music; },
+    set music(v) { music = v; if (!v && mode.value === 'off') matchMaterial.color.set('#ffffff'); }, get music() { return music; },
     set onGoal(f) { onGoal = f; },
     set skill(v) { skill = v; },
     set energy(v) { vizEnergy = v; },
