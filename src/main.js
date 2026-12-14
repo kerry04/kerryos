@@ -33,7 +33,7 @@ const NO_RENDER = params.has('norender');
 // and cheap); computers go through a composer with MSAA, AO and bloom.
 const DIRECT = lowEnd;
 const renderer = new THREE.WebGLRenderer({ antialias: DIRECT, alpha: true, stencil: true, powerPreference: 'high-performance', preserveDrawingBuffer: params.has('shot') });
-let dpr = Math.min(window.devicePixelRatio, lowEnd ? 1.75 : 2);
+let dpr = Math.min(window.devicePixelRatio, params.has('lq') ? 1 : lowEnd ? 1.75 : 2);
 renderer.setPixelRatio(dpr);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -172,8 +172,8 @@ function resize() {
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h);
-  composer?.setSize(w, h);
-  gtao?.setSize(w, h);
+  // The custom composer target starts at 1x. Avoid supersampling it on high-DPI screens.
+  composer?.setSize(Math.round(w * Math.min(1, dpr)), Math.round(h * Math.min(1, dpr)));
   ui?.setSize(w, h);
 }
 window.addEventListener('resize', resize);
@@ -226,11 +226,16 @@ function frame(ts) {
   const dt = NO_RENDER ? 1 / 30 : clamp(timer.getDelta(), 0, 1 / 20);
   elapsed += dt;
 
-  // loading bar
-  shownPct = damp(shownPct, realPct, 6, dt);
-  bar.style.transform = `scaleX(${shownPct})`;
-  pct.textContent = `${Math.round(shownPct * 100)}%`;
-  if (ready && realPct >= 0.999 && !document.body.classList.contains('loaded')) document.body.classList.add('loaded');
+  if (!document.body.classList.contains('loaded')) {
+    const done = ready && realPct >= 0.999;
+    shownPct = done ? 1 : Math.min(0.99, damp(shownPct, realPct, 6, dt));
+    bar.style.transform = `scaleX(${shownPct})`;
+    pct.textContent = `${Math.round(shownPct * 100)}%`;
+    if (done) {
+      document.body.classList.add('loaded');
+      pct.previousElementSibling.textContent = 'Room ready';
+    }
+  }
 
   // time of day (Nairobi), optionally overridden with ?hour=
   const hours = forcedHour ?? nairobiTime().hours;
@@ -308,21 +313,28 @@ function frame(ts) {
     ui?.renderLive();
   }
 
-  // adaptive quality: watch the frame time and shed the expensive passes
-  frameTimes.push(dt);
-  // never below 1.3x pixel density, so it stays sharp even when it backs off
-  if (frameTimes.length > 120 && !params.has('shot') && document.visibilityState === 'visible') {
-    const sorted = frameTimes.slice().sort((a, b) => a - b);
-    const p50 = sorted[Math.floor(sorted.length / 2)];
-    frameTimes = [];
-    if (p50 > 1 / 42 && qualityStep < 4) {
-      qualityStep++;
-      if (gtao && gtao.enabled) gtao.enabled = false;
-      else if (dpr > 1.3) dpr = Math.max(1.3, dpr - 0.25);
-      else if (bloom && bloom.enabled) bloom.enabled = false;
-      else if (deskSpot.castShadow) { deskSpot.castShadow = false; }
-      resize();
-    }
+  if (!NO_RENDER && !params.has('shot') && document.visibilityState === 'visible') {
+    adaptQuality(timer.getDelta());
   }
+}
+
+function adaptQuality(seconds) {
+  if (seconds <= 0 || qualityStep >= 10) return;
+  frameTimes.push(seconds);
+  // Catch severe stalls quickly. Allow more samples for borderline frame rates.
+  if (frameTimes.length < 8) return;
+  const sorted = frameTimes.slice().sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  if (median < 0.1 && frameTimes.length < 48) return;
+  frameTimes = [];
+  if (median <= 1 / 30) return;
+  qualityStep++;
+  if (gtao?.enabled) gtao.enabled = false;
+  else if (bloom?.enabled) bloom.enabled = false;
+  else if (deskSpot.castShadow) deskSpot.castShadow = false;
+  else if (dpr > 0.75) {
+    dpr = Math.max(0.75, dpr - 0.25);
+    resize();
+  } else qualityStep = 10;
 }
 requestAnimationFrame(frame);
