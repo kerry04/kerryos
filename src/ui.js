@@ -1,3 +1,4 @@
+import { lounge } from './lounge.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
@@ -147,6 +148,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
   });
 
   function renderLive() {
+    tvSurf.on = tvSurf.obj.visible = music.state.on && !remote.watching;
     const live = surfaces.filter((sf) => sf.on);
     if (!live.length) return;
     const tmp = new THREE.Vector3();
@@ -286,6 +288,8 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
     const id = h.object.userData.hotspot;
     if (!id) return;
     stopTour();
+    remote.home();
+    if (['jersey','tv','hoop'].includes(id)) return remote.open(id);
     if (id === 'kerry') { ui.brain?.poke(); }
     flyToSpot(id);
     openPanel(id);
@@ -347,7 +351,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
 
   // --------------------------------------------------------- tour (spoken + captioned)
   const caption = $('#caption');
-  let tourIdx = -1, tourTimer = null, voice = null;
+  let epoch = 0, paused = false, tourIdx = -1, tourTimer = null, voice = null;
   const synth = window.speechSynthesis || null;
   function pickVoice() {
     if (!synth) return null;
@@ -358,6 +362,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
   }
   if (synth) synth.onvoiceschanged = () => { voice = pickVoice(); };
   function say(text, done) {
+    const current=epoch;
     caption.textContent = text;
     caption.classList.add('show');
     const fallback = () => { tourTimer = setTimeout(done, Math.max(3500, text.split(/\s+/).length * 380)); };
@@ -368,15 +373,16 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
     if (voice) u.voice = voice;
     u.rate = 1.0; u.pitch = 0.92; u.volume = 1;
     let finished = false;
-    const end = () => { if (finished) return; finished = true; tourTimer = setTimeout(done, 650); };
+    const end = () => { if (finished || current!==epoch) return; clearTimeout(tourTimer); finished = true; tourTimer = setTimeout(done, 650); };
     u.onend = end;
-    u.onerror = () => { if (!finished) { finished = true; fallback(); } };
+    u.onerror = () => { if (!finished && current===epoch) {clearTimeout(tourTimer); finished = true; fallback(); } };
     // some mobile browsers never fire onend; never get stuck
     tourTimer = setTimeout(end, Math.max(6000, text.length * 85));
     synth.speak(u);
   }
   function stopTour() {
     if (!ui.tour) return;
+    epoch++; paused = false; remote.home();
     ui.tour = null; tourIdx = -1;
     clearTimeout(tourTimer); synth?.cancel();
     caption.classList.remove('show');
@@ -390,27 +396,31 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
     if (tourIdx >= TOUR.length) { stopTour(); flyTo(HOME.pos, HOME.target); closePanel(); return; }
     const id = TOUR[tourIdx];
     flyToSpot(id);
-    if (SPOTS[id]) openPanel(id); else closePanel();
+    closePanel();
     if (id === 'soko') enableLive();
     let line = TOUR_LINES[id];
     if (typeof line === 'function') {
       const st = (ui.brain?.status || 'around').replace(/^./, (c) => c.toLowerCase()).replace(/ ps5/i, ' PS5').replace(/kerryos/i, 'KerryOS');
       line = line(st);
     }
-    say(line, tourStep);
+    const token=++epoch;
+    remote.chapter(tourIdx,TOUR.length,paused);
+    if(paused){caption.textContent=line;caption.classList.add('show');return}
+    say(line,()=>{if(token===epoch)tourStep()});
   }
   $('#tour-btn').onclick = () => {
     if (ui.tour) { stopTour(); flyTo(HOME.pos, HOME.target); closePanel(); return; }
+    ui.following=false; $('#follow-btn').setAttribute('aria-pressed','false');
     ui.tour = true; tourIdx = -1;
     $('#tour-btn').textContent = 'Stop tour';
     $('#tour-btn').setAttribute('aria-pressed', 'true');
     tourStep();
   };
-  $('#home-btn').onclick = () => { stopTour(); closePanel(); ui.following = false; $('#follow-btn').setAttribute('aria-pressed', 'false'); flyTo(HOME.pos, HOME.target); };
+  $('#home-btn').onclick = () => { stopTour(); remote.home(); closePanel(); ui.following = false; $('#follow-btn').setAttribute('aria-pressed', 'false'); flyTo(HOME.pos, HOME.target); };
   $('#follow-btn').onclick = () => {
     ui.following = !ui.following;
     $('#follow-btn').setAttribute('aria-pressed', String(ui.following));
-    if (ui.following) { stopTour(); flyToSpot('kerry'); }
+    if (ui.following) { remote.home();closePanel();stopTour(); flyToSpot('kerry'); }
   };
   const soundBtn = $('#sound-btn');
   soundBtn.onclick = () => {
@@ -423,7 +433,28 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
   // --------------------------------------------------------- frame
   const fmtNeed = (v) => `${Math.round(v * 100)}%`;
   let hudT = 0;
+  const remote = lounge({room,ball,ui,audio,
+    focus(id){
+      closePanel();ui.following=false;$('#follow-btn').setAttribute('aria-pressed','false');
+      if(id==='music'){flyToSpot('tv');openPanel('tv');return}
+      if(id==='links')return;
+      if(id==='tv'){
+        const target=room.props.tvCenter.clone();
+        flyTo(target.clone().add(new THREE.Vector3(Math.max(1.95,2.65/camera.aspect),.08,0)),target);
+      }else if(id==='hoop'){
+        flyTo(new THREE.Vector3(.75,1.85,2),new THREE.Vector3(.75,1.92,-2.52));
+      }else flyToSpot(id);
+    },
+    leave(){flyTo(HOME.pos,HOME.target)},
+    tour(step){
+      if(step==='exit')return $('#tour-btn').click();
+      epoch++;clearTimeout(tourTimer);synth?.cancel();
+      if(!step)paused=!paused;
+      tourIdx+=step-1;tourStep();
+    }
+  });
   function update(dt) {
+    remote.step(dt);
     if (flight) {
       flight.t = Math.min(flight.dur, flight.t + dt);
       const k = easeInOut(flight.t / flight.dur);
