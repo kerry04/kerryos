@@ -1,0 +1,115 @@
+<main id="career">
+  <div class="folio">
+    <nav aria-label="Portfolio">
+      <svg class="monogram" viewBox="0 0 64 36" aria-label="KO" role="img">
+        <path fill="currentColor" fill-rule="evenodd" d="M0 1h9v13L21 1h12L18 17l15 18H21L9 20v15H0ZM46 0a18 18 0 1 0 0 36 18 18 0 1 0 0-36m0 9a9 9 0 1 1 0 18 9 9 0 1 1 0-18"/>
+      </svg>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button id="visit">Enter room</button>
+    </nav>
+    <header>
+      <div>
+        <div class="eyebrow location">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18M3 5h14M3 15h14"/>
+          </svg>
+          Nairobi, Kenya
+        </div>
+        <h1>Kerry Obai</h1>
+        <p>Full-stack engineer building tools for <em>markets</em> and <em>sports analytics.</em></p>
+      </div>
+      <svg class="coil" viewBox="0 0 380 320" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+        <g transform="translate(190 160) rotate(-32)">
+          <defs><ellipse id="career-loop" rx="68" ry="114"/></defs>
+          <use href="#career-loop" transform="translate(-107.0 0.0) rotate(-90.0)"/>
+          <use href="#career-loop" transform="translate(-103.2 2.4) rotate(-86.8)"/>
+          <use href="#career-loop" transform="translate(-99.4 4.7) rotate(-83.6)"/>
+          <use href="#career-loop" transform="translate(-95.5 6.9) rotate(-80.4)"/>
+          <use href="#career-loop" transform="translate(-91.7 9.1) rotate(-77.1)"/>
+          <use href="#career-loop" transform="translate(-87.9 11.2) rotate(-73.9)"/>
+          <use href="#career-loop" transform="translate(-84.1 13.1) rotate(-70.7)"/>
+          <use href="#career-loop" transform="translate(-80.2 14.8) rotate(-67.5)"/>
+          <use href="#career-loop" transform="translate(-76.4 16.4) rotate(-64.3)"/>
+          <use href="#career-loop" transform="translate(-72.6 17.8) rotate(-61.1)"/>
+          <use href="#career-loop" transform="translate(-68.8 18.9) rotate(-57.9)"/>
+          <use href="#career-loop" transform="translate(-65.0 19.8) rotate(-54.6)"/>
+          <use href="#career-loop" transform="translate(-61.1 20.5) rotate(-51.4)"/>
+          <use href="#career-loop" transform="translate(-57.3 20.9) rotate(-48.2)"/>
+          <use href="#career-loop" transform="translate(-53.5 21.0) rotate(-45.0)"/>
+          <use href="#career-loop" transform="translate(-49.7 20.9) rotate(-41.8)"/>
+          <use href="#career-loop" transform="translate(-45.9 20.5) rotate(-38.6)"/>
+          <use href="#career-loop" transform="translate(-42.0 19.8) rotate(-35.4)"/>
+          <use href="#career-loop" transform="translate(-38.2 18.9) rotate(-32.1)"/>
+          <use href="#career-loop" transform="translate(-34.4 17.8) rotate(-28.9)"/>
+          <use href="#career-loop" transform="translate(-30.6 16.4) rotate(-25.7)"/>
+          <use href="#career-loop" transform="translate(-26.8 14.8) rotate(-22.5)"/>
+          <use href="#career-loop" transform="translate(-22.9 13.1) rotate(-19.3)"/>
+          <use href="#career-loop" transform="translate(-19.1 11.2) rotate(-16.1)"/>
+          <use href="#career-loop" transform="translate(-15.3 9.1) rotate(-12.9)"/>
+          <use href="#career-loop" transform="translate(-11.5 6.9) rotate(-9.6)"/>
+          <use href="#career-loop" transform="translate(-7.6 4.7) rotate(-6.4)"/>
+          <use href="#career-loop" transform="translate(-3.8 2.4) rotate(-3.2)"/>
+          <use href="#career-loop" transform="translate(0.0 0.0) rotate(0.0)"/>
+          <use href="#career-loop" transform="translate(3.8 -2.4) rotate(3.2)"/>
+          <use href="#career-loop" transform="translate(7.6 -4.7) rotate(6.4)"/>
+          <use href="#career-loop" transform="translate(11.5 -6.9) rotate(9.6)"/>
+          <use href="#career-loop" transform="translate(15.3 -9.1) rotate(12.9)"/>
+          <use href="#career-loop" transform="translate(19.1 -11.2) rotate(16.1)"/>
+          <use href="#career-loop" transform="translate(22.9 -13.1) rotate(19.3)"/>
+          <use href="#career-loop" transform="translate(26.8 -14.8) rotate(22.5)"/>
+          <use href="#career-loop" transform="translate(30.6 -16.4) rotate(25.7)"/>
+          <use href="#career-loop" transform="translate(34.4 -17.8) rotate(28.9)"/>
+          <use href="#career-loop" transform="translate(38.2 -18.9) rotate(32.1)"/>
+          <use href="#career-loop" transform="translate(42.0 -19.8) rotate(35.4)"/>
+          <use href="#career-loop" transform="translate(45.9 -20.5) rotate(38.6)"/>
+          <use href="#career-loop" transform="translate(49.7 -20.9) rotate(41.8)"/>
+          <use href="#career-loop" transform="translate(53.5 -21.0) rotate(45.0)"/>
+          <use href="#career-loop" transform="translate(57.3 -20.9) rotate(48.2)"/>
+          <use href="#career-loop" transform="translate(61.1 -20.5) rotate(51.4)"/>
+          <use href="#career-loop" transform="translate(65.0 -19.8) rotate(54.6)"/>
+          <use href="#career-loop" transform="translate(68.8 -18.9) rotate(57.9)"/>
+          <use href="#career-loop" transform="translate(72.6 -17.8) rotate(61.1)"/>
+          <use href="#career-loop" transform="translate(76.4 -16.4) rotate(64.3)"/>
+          <use href="#career-loop" transform="translate(80.2 -14.8) rotate(67.5)"/>
+          <use href="#career-loop" transform="translate(84.1 -13.1) rotate(70.7)"/>
+          <use href="#career-loop" transform="translate(87.9 -11.2) rotate(73.9)"/>
+          <use href="#career-loop" transform="translate(91.7 -9.1) rotate(77.1)"/>
+          <use href="#career-loop" transform="translate(95.5 -6.9) rotate(80.4)"/>
+          <use href="#career-loop" transform="translate(99.4 -4.7) rotate(83.6)"/>
+          <use href="#career-loop" transform="translate(103.2 -2.4) rotate(86.8)"/>
+          <use href="#career-loop" transform="translate(107.0 -0.0) rotate(90.0)"/>
+        </g>
+      </svg>
+    </header>
+    <section id="projects" aria-labelledby="work-heading">
+      <h2 class="eyebrow" id="work-heading">Selected projects</h2>
+      <a href="https://sokoresult.com">
+        <span class="index">01</span>
+        <svg class="result" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 30l10-11 7 6 13-14M28 11h11v11" stroke="currentColor" fill="none" stroke-width="4"/><path d="M10 38h28" stroke="currentColor" stroke-width="3"/></svg>
+        <strong>SokoResult</strong><span>Kenyan prediction markets</span>
+      </a>
+      <a href="https://nba-edge-finder-five.vercel.app/#props">
+        <span class="index">02</span>
+        <svg class="edge" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><g transform="rotate(32 24 24)"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9v30M13 14q14 10 0 20M35 14q-14 10 0 20"/></g></svg>
+        <strong>NBA Edge Finder</strong><span>Player projections &amp; props</span>
+      </a>
+      <a href="https://soko-stock.vercel.app">
+        <span class="index">03</span>
+        <svg class="stock" viewBox="0 0 48 48" stroke="currentColor" aria-hidden="true"><path d="M14 16v22M24 8v24M34 12v23" stroke-width="2"/><path d="M14 21v12M24 12v13M34 18v12" stroke-width="6"/></svg>
+        <strong>Soko Stock</strong><span>Market data dashboard</span>
+      </a>
+    </section>
+    <section id="about">
+      <h2 class="eyebrow">About</h2>
+      <div><p>I’m an electrical engineering student in Nairobi and the founder of SokoResult. I work across the stack, from the rules that price a prediction market to the screen where you make your call.</p>
+        <p><b>SokoResult</b> brings Kenyan news and market prices together. I built the trading logic and the interface so readers can see what people think will happen as a story unfolds.</p>
+        <p><b>NBA Edge Finder</b> puts player projections beside the listed lines. I built the comparison view so you can spot a gap, then check recent form before trusting it.</p></div>
+    </section>
+    <footer id="contact">
+      <h2 class="eyebrow">Contact</h2>
+      <a href="https://github.com/kerry04">GitHub @kerry04</a>
+    </footer>
+  </div>
+</main>

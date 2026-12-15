@@ -1,0 +1,7 @@
+s=open('review/template.html').read()
+s=s.replace('<body>', '<body>\n'+open('career.fragment').read()+'''<video id="opening" data-src="" muted playsinline hidden></video><button id="skip" class="btn" hidden>Skip to projects</button>''').replace('src="src/main.js"','src="src/entry.js"')
+s=s.replace('</style>',open('career.css').read()+open('src/room.css').read()+'</style>')
+s=s.replace('Kerry\'s Room</title>',"Kerry Obai — After Hours</title>")
+s=s.replace('  <noscript>', '  <noscript>')
+s='\n'.join(l for l in s.splitlines() if 'fonts.g' not in l)
+open('index.html','w').write(s)

@@ -1,3 +1,4 @@
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as THREE from 'three';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -60,6 +61,11 @@ manager.onProgress = (_, loaded, total) => { realPct = Math.max(realPct, loaded 
 
 const room = buildRoom(manager);
 scene.add(room.group);
+new GLTFLoader(manager).load('assets/interior.glb',({scene:details})=>{
+  details.name='AfterHoursInterior';
+  details.traverse(o=>{if(o.isMesh)o.receiveShadow=true});
+  scene.add(details);
+});
 const proxies = buildProxies(room.hotspots, scene);
 const mergeStats = mergeStatic(room.group);
 if (lowEnd) simplifyMaterials(room.group);
@@ -168,7 +174,7 @@ const nav = buildNav(room.colliders, room.props.bounds);
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   camera.aspect = w / h;
-  camera.fov = w / h < 0.8 ? 52 : w / h < 1.2 ? 44 : 36;
+  camera.fov = w / h < 0.8 ? 80 : w / h < 1.2 ? 44 : 36;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h);
@@ -206,11 +212,11 @@ $('#enter').onclick = () => {
   audio.init(); audio.ctx?.resume(); audio.setMuted(false);
   const sb = $('#sound-btn'); sb.textContent = 'Sound on'; sb.setAttribute('aria-pressed', 'true');
   document.body.classList.add('entered');
-  if (!lowEnd) setTimeout(() => ui?.enableLive(), 2500);
+
 };
 $('#enter-quiet').onclick = () => {
   document.body.classList.add('entered');
-  if (!lowEnd) setTimeout(() => ui?.enableLive(), 2500);
+
 };
 
 // ------------------------------------------------------------------ frame loop
@@ -222,6 +228,7 @@ const lampState = { bed: 0, desk: 0, led: 1 };
 function frame(ts) {
   requestAnimationFrame(frame);
   timer.update(ts);
+  if (document.body.classList.contains("parked"))return;
   // clamp: the first frames can report a negative delta, which would push lamps below zero
   const dt = NO_RENDER ? 1 / 30 : clamp(timer.getDelta(), 0, 1 / 20);
   elapsed += dt;
@@ -233,12 +240,13 @@ function frame(ts) {
     pct.textContent = `${Math.round(shownPct * 100)}%`;
     if (done) {
       document.body.classList.add('loaded');
-      pct.previousElementSibling.textContent = 'Room ready';
+      pct.previousElementSibling.textContent = 'Room ready';window.dispatchEvent(new Event('roomready'));
     }
   }
 
   // time of day (Nairobi), optionally overridden with ?hour=
-  const hours = forcedHour ?? nairobiTime().hours;
+  const wanted=ui?.hour??forcedHour??17.8;
+  const hours=ui ? (ui.skyHour=damp(ui.skyHour??wanted,wanted,2.7,dt)) : wanted;
   const S = sky.setTime(hours, elapsed);
   const day = S.dayFactor;
   const elev = clamp(S.sunElev, 0.22, 0.9);
@@ -259,7 +267,7 @@ function frame(ts) {
 
   // lamps: on in the evening and at night, off when Kerry sleeps
   const dark = 1 - day;
-  const bedWant = ui?.lamps.bed ?? (dark > 0.25 ? 1 : 0);
+  const bedWant = ui?.lamps.bed ?? (lerp(.12,1,dark));
   const deskWant = (brain?.activity === 'coding' && dark > 0.2) ? 1 : 0;
   lampState.bed = damp(lampState.bed, bedWant, 3, dt);
   lampState.desk = damp(lampState.desk, deskWant, 3, dt);
@@ -287,7 +295,7 @@ function frame(ts) {
   // screens
   screens.tv.update(dt);
   tvLight.color.copy(screens.tv.avg).multiplyScalar(1.8);
-  tvLight.intensity = screens.tv.mode === 'off' ? 0 : (lowEnd ? 1.2 : 3.5);
+  tvLight.intensity = ui?.remote.watching ? 1.8 : screens.tv.mode === 'off' ? 0 : (lowEnd ? 1.2 : 3.5);
   if (brain?.activity !== 'coding') screens.deck.update(dt, false);
   room.props.deck.update(dt);
   if (!lowEnd || frameNo % 2 === 0) screens.stock.update(lowEnd ? dt * 2 : dt);
@@ -306,7 +314,7 @@ function frame(ts) {
   audio.tickCrickets(1 - day, new THREE.Vector3(-1.5, 1.6, -3));
 
   frameNo++;
-  if (!NO_RENDER) {
+  if (!NO_RENDER && ready && !document.querySelector('#reader')) {
     // shadows: the room is static, so refresh the maps at 20-30 Hz instead of every frame
     if (frameNo < 4 || frameNo % (lowEnd ? 3 : 2) === 0) renderer.shadowMap.needsUpdate = true;
     if (composer) composer.render(dt); else renderer.render(scene, camera);

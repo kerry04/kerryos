@@ -1,0 +1,20 @@
+{
+  "assets/dance.glb": "0d961b25ceadd120418cf2534b3c45636c7da87f3c220437720539279543396d",
+  "assets/expr.glb": "d3f80be92cd698a3a5b5793cc06abd2052084f34b7ce346b0360287f880a32e2",
+  "assets/gta6-art.jpg": "fd7b80523d4633ee2d30ee270ef53433919702ff0bbf82ad3997a79e5ac192cf",
+  "assets/idle.glb": "6c664e712fc8939c3e2c2193def28d0bec5231c0e7b3a0cacfdfee427740dff4",
+  "assets/jog.glb": "1a25606c0350db3ec76d7e1b3ad02af2f0c1b7b16417a54169ba670ab814da9b",
+  "assets/jump.glb": "7f354769998304bafca1aec653b317d884a16a3fd416026c65af55fcf7964d4a",
+  "assets/kerry-human.glb": "2828ae01f10e97bf0baa15979675977d88bb3ff3ac3176fc12a7ab40f8efdff1",
+  "assets/room-env.hdr": "d4d0d267d4c943337d5ad86b19b3b07dfd0483c1c975c2e88a5fcda4758a4ddc",
+  "assets/talk.glb": "a2ed8487ba9328070998afd1b1986e4fc6c505b8546cce481bf10ec336e39ac5",
+  "assets/tex/desk-wood_diff.jpg": "e8216baa6b2d701b5523fcb904d45570acf7b96d160ef815e96e2dbfa82bdd9b",
+  "assets/tex/desk-wood_nor.jpg": "87a7b26bc674477865d4589c6589200bfa649a6461422bf56f5600c05a470206",
+  "assets/tex/desk-wood_rough.jpg": "a10ea0b52fe395a7ad205cacfd28bd1aea48ef8545d171209f528dcf58d0a8d3",
+  "assets/tex/floor-wood_diff.jpg": "2638ddb4b4ea9c3e7835a81cec9d2b41df30187aed6cf0cddee2e5042a39724a",
+  "assets/tex/floor-wood_nor.jpg": "e03e5caae3ac7e950bb639df83f9983a4e510cab695a9c93049536b98ad1b9f7",
+  "assets/tex/floor-wood_rough.jpg": "9153152164e5a41cc7f890c6ca88af46ade75fc5e05b240bd2273c049c892f4f",
+  "assets/tex/wall-plaster_nor.jpg": "85fe18209cb354b582003892898ee0cd6fe6b853644e01983718fc011140c0c2",
+  "assets/tex/wall-plaster_rough.jpg": "67566b1b5ee25502596916303c246b08d47725b8a697283cfdc1494e6f659aa2",
+  "assets/walk.glb": "26494e403396fcdff668e79b2b9477a11b29e97c71e2a384ea4bc72c1b9b8b0a"
+}

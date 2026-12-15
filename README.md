@@ -21,17 +21,18 @@ walk to the bean bag, sit, play, react to goals, put it back).
 | `src/ui.js` | HUD, panels, tour, camera, ball throwing, live screens (SokoResult monitor, Spotify TV) |
 | `src/main.js` | Renderer, lights, post-processing, adaptive quality, loop |
 
-## Run locally
+## After Hours review branch
 
-Serve the folder with any static server. On localhost the import map points at
-`/vendor/three/` (a checkout of three.js r184) and the character falls back to
-three.js' Mixamo sample rigs, so you can work without the production assets.
+Run from the checkout root with Python 3. If the original assets and Three.js are already present, setup only checks integrity. Otherwise it requires internet access and npm.
 
-Useful URL params: `?hour=21` (force Nairobi time), `?act=guitar` (start
-activity), `?lq` (low quality), `?cam=x,y,z,tx,ty,tz`.
+    python setup_room.py
+    python pack.py
+    python -m http.server 8000 --bind 127.0.0.1
 
-## Assets
+Open http://127.0.0.1:8000/ and select Enter room. The static entry is preassembled in index.html from review/template.html, career.fragment, career.css and src/room.css. Use ?lq for the lower-cost rendering path. Hosted pages use pinned Three.js from jsDelivr. See art/manifest.md for provenance.
 
-Models, textures, HDR and tour audio live in the Vercel deployment under
-`/assets` (`kerry-human.glb`, `idle.glb`, `walk.glb`, `jog.glb`, `dance.glb`,
-`talk.glb`, `jump.glb`, `expr.glb`, `tex/*`, `room-env.hdr`, `audio/*`).
+## Verification
+
+Use Python Playwright with Chromium and its ffmpeg installed. Set CHROME to override the executable. From the root run python review/check.py desktop and python review/check.py mobile for controlled screenshots. Use python review/run.py desktop and python review/run.py mobile separately for real-time recordings. These commands overwrite matching review outputs. The links test navigates to external sites.
+
+Blender 4.3.2 can regenerate editable files and exports via blender -b -t 2 -P art/interior.py and blender -b -t 2 -P art/entry.py. Back up manual changes first. See art/handoff.md for the missing Unreal stage.

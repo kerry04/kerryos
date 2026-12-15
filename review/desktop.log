@@ -1,0 +1,37 @@
+200 http://127.0.0.1:34001/?lq
+ready seconds 9.684664011001587
+Desk 21.26
+Edge Finder 24.26
+200 https://nba-edge-finder-five.vercel.app/
+frames [('http://127.0.0.1:34001/?lq', 'Kerry Obai — After Hours'), ('https://nba-edge-finder-five.vercel.app/#props', 'NBA Edge Finder — Today, Props & Tracker')]
+Back 44.31
+TV 53.85
+Play music 60.47
+Pause music 64.71
+Back 68.9
+Night 74.56
+fps 2.0069830266578315
+bytes 14228922
+Projects 85.07
+200 http://127.0.0.1:34001/?lq
+PASS
+initial bytes 29641
+seconds to entry (logic only) 2.5696918964385986
+asset 6
+click TV
+click Play music
+click Pause music
+click Back
+click Desk
+click Edge Finder
+https://nba-edge-finder-five.vercel.app/#props
+click Back
+click Night
+click Shoot
+shot 0 / 1
+click Kits
+click Away
+click Back
+click Projects
+entry GLB [1, 2, 122]
+PASS

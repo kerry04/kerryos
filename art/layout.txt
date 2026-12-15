@@ -1,0 +1,2 @@
+Metres, Three Y up (x,y,z) => Blender (x,-z,y) Z up, UE cm (X=-z,Y=x,Z=y)*100. Camera settle [5.4,4.15,6.1] looking [-.55,.95,-.75], 36 vertical FOV 16:9. Door center web (3.5,0,1.35) hinge z=.88 swings inward, wall fades out for cutaway. Cool 6500K stairs, warm 3000K room.
+GLB /assets/interior.glb and /assets/entry.glb. 2 MB each. Shared screen meshes sokoScreen / tvScreen. Texture limit 1024 per custom map.

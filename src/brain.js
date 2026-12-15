@@ -94,7 +94,7 @@ export class Brain {
 
   choose() {
     const sc = this.scoreAll();
-    const keys = Object.keys(sc);
+    const keys = Object.keys(sc).filter(k => k !== 'hoops' || !this.ball.visitor);
     const T = 0.1;
     const max = Math.max(...keys.map((k) => sc[k]));
     const w = keys.map((k) => Math.exp((sc[k] - max) / T));
@@ -115,6 +115,7 @@ export class Brain {
   }
 
   start(k, { instant = false } = {}) {
+    if (k === 'hoops' && this.ball.visitor) k = this.choose();
     this.activity = k;
     this.history.push(k); if (this.history.length > 6) this.history.shift();
     this.endAt = this.time + rand(...ACTIVITIES[k].dur) * (instant ? rand(0.4, 0.8) : 1);
@@ -263,27 +264,43 @@ export class Brain {
     const first = path[1];
     const ang0 = Math.atan2(first.x - root.position.x, first.z - root.position.z);
     if (Math.abs(angleDiff(this.heading, ang0)) > 1.6) yield* this.turnTo(ang0, 7);
-    this.kerry.play(run && this.kerry.has('jog') ? 'jog' : 'walk', 0.25);
+    const gait = run && this.kerry.has('jog') ? 'jog' : 'walk';
+    this.kerry.play(gait, 0.22, 0);
+    const clip = this.kerry.clips[gait];
+    const travelSpeed = clip?.travelSpeed || speed;
+    // Kerry's walk has four footfalls per loop, his jog has two.
+    const stride = clip?.travelSpeed ? travelSpeed * clip.duration / (gait === 'walk' ? 4 : 2) : (run ? 0.9 : 0.68);
+    this.stepDist = 0;
+    const tail = new Array(path.length).fill(0);
+    for (let j = path.length - 2; j > 0; j--) tail[j] = tail[j + 1] + path[j].distanceTo(path[j + 1]);
     while (i < path.length) {
       const dt = yield;
       const wp = path[i];
       const to = new THREE.Vector3(wp.x - root.position.x, 0, wp.z - root.position.z);
       const dist = to.length();
-      const remaining = dist + path.slice(i + 1).reduce((acc, p, k) => acc + p.distanceTo(path[i + k]), 0);
-      const want = Math.min(speed, remaining * 2.2 + 0.15);
-      v = damp(v, want, 6, dt);
+      if (dist < 1e-6) { i++; continue; }
+      const remaining = dist + tail[i];
       const ang = Math.atan2(to.x, to.z);
-      this.heading = angleDamp(this.heading, ang, 9, dt);
+      // Lead the next segment with the body, keeping travel on the nav path.
+      let facingPath = ang;
+      if (i + 1 < path.length && dist < 0.45) {
+        const next = path[i + 1];
+        const turn = angleDiff(ang, Math.atan2(next.x - wp.x, next.z - wp.z));
+        facingPath += clamp(turn * 0.55, -1.1, 1.1) * smooth(1 - dist / 0.45);
+      }
+      this.heading = angleDamp(this.heading, facingPath, 12, dt);
       root.rotation.y = this.heading;
-      const stepLen = Math.min(dist, v * dt);
-      // move along heading blended with direct direction (avoid sliding sideways)
-      const fwd = new THREE.Vector3(Math.sin(this.heading), 0, Math.cos(this.heading));
-      const dir = to.normalize().lerp(fwd, 0.4).normalize();
-      root.position.addScaledVector(dir, stepLen);
-      this.kerry.current && (this.kerry.current.timeScale = clamp(v / (run ? 2.3 : 1.12), 0.4, 1.25));
+      const alignment = clamp(Math.cos(angleDiff(this.heading, ang)), 0, 1);
+      v = damp(v, Math.min(speed, Math.sqrt(6 * remaining)), 8, dt);
+      const stepLen = Math.min(dist, v * alignment * dt);
+      root.position.addScaledVector(to, stepLen / dist);
+      if (this.kerry.current && dt > 0) this.kerry.current.timeScale = stepLen / (dt * travelSpeed);
       this.stepDist += stepLen;
-      if (this.stepDist > (run ? 0.9 : 0.68)) { this.stepDist = 0; this.audio.sfx.step(root.position.clone().setY(0.05)); }
-      if (dist < 0.08) i++;
+      if (this.stepDist >= stride) {
+        this.stepDist -= stride;
+        this.audio.sfx.step(root.position.clone().setY(0.05));
+      }
+      if (stepLen >= dist) i++;
     }
     this.walking = false;
     this.kerry.play('idle', 0.35);
@@ -742,10 +759,32 @@ export class Brain {
         P.hands.l = bpos.clone().addScaledVector(left, B.R + 0.01); P.hands.r = bpos.clone().addScaledVector(left, -B.R - 0.01);
         P.hands.wl = P.hands.wr = tt; P.look = bpos.clone(); P.lookW = tt;
       });
-      if (!B.isFree()) continue;
+      if (!B.isFree() || B.visitor) {
+        const drop = P.crouch;
+        yield* this.tween(0.35, t => {
+          P.crouch = drop * (1 - t);
+          P.lean = (low ? 0.55 : 0.25 + far * 0.4) * (1 - t);
+          P.hands.wl = P.hands.wr = 1 - t;
+        });
+        continue;
+      }
+      const pickup = this.kerry.root.worldToLocal(B.state.pos.clone());
+      const dribbleStart = new THREE.Vector3(-0.24, 0.92, 0.32);
+      this.ballLocal = pickup.clone();
       this.carryBall = true;
       B.hold(() => this.handBallPos());
-      yield* this.tween(0.45, (tt) => { P.crouch = (low ? 0.38 : 0.06) * (1 - tt); P.lean = (low ? 0.55 : 0.25 + far * 0.4) * (1 - tt); });
+      const drop = P.crouch, lean = P.lean;
+      yield* this.tween(0.45, t => {
+        P.crouch = drop * (1 - t); P.lean = lean * (1 - t);
+        this.ballLocal.lerpVectors(pickup, dribbleStart, t);
+        const b = this.handBallPos();
+        const side = new THREE.Vector3(1, 0, 0).transformDirection(this.kerry.root.matrixWorld);
+        P.hands.l = b.clone().addScaledVector(side, B.R + 0.01);
+        P.hands.wl = 1 - t;
+        P.hands.r = b.clone().addScaledVector(side, -(B.R + 0.01) * Math.cos(t * Math.PI / 2));
+        P.hands.r.y += (B.R + 0.02) * Math.sin(t * Math.PI / 2);
+        P.look = b;
+      });
       P.crouch = 0; P.lean = 0;
       this.ballLost = null;
       return true;

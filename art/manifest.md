@@ -1,0 +1,7 @@
+# Asset register
+
+- The new entry and interior meshes and procedural PBR materials were authored for this project using Blender 4.3.2. No external texture packs or character references were added. Scripts, editable sources, FBX exchange files and export logs share the same stems here. The GLBs live under assets. Both are uncompressed because the optional Draco library was unavailable.
+- The 18 pre-existing deployment files are listed by path and SHA-256 in originals.json. These include the human rig, seven animation clips, room HDR, eight surface maps and poster. They remain separate from the Git source. Original third-party licenses, image rights and likeness consent were not established in this checkout. Verify them before public redistribution. No new likeness was authored.
+- The original room layout, shell, furnishings, interactive screen surfaces, ball simulation and existing kit graphics are reused. The interior GLB adds detail around those surfaces. The entry set is for film staging only. No Unreal output is included.
+- Nairobi Expressway uses the recovered drive.js game. The instrumental in lounge.js is an original Web Audio sequence synthesized on demand without samples. Optional Spotify playback is external. Tour speech uses the browser's system voice if sound is enabled.
+- Three.js r184 is MIT licensed. The local distribution includes vendor/three/LICENSE. Other source rights remain with their respective owners.

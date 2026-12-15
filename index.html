@@ -3,13 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kerry's Room</title>
+<title>Kerry Obai — After Hours</title>
 <meta name="description" content="Kerry Obai's room in Nairobi, live. He lives his own life in here; you're just visiting.">
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121212'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23e9b44c'%3EKO%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Caveat:wght@600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script>
   // Local test serves three.js from a checkout; production uses a pinned CDN build.
   (function () {
@@ -132,9 +129,283 @@
     .hint { white-space: normal; width: 86vw; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+#career {
+  --paper: #f8f7f2;
+  --type: #181815;
+  --accent: #ed4821;
+  --rule: 1px solid #cfcec6;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--type);
+  color-scheme: light;
+  font: 16px/1.4 "Helvetica Neue", Arial, sans-serif;
+  text-align: left;
+}
+#career *, #career *::after { box-sizing: border-box; }
+#career .folio { width: min(87%, 1280px); margin: auto; }
+#career :is(h1,h2,p) { margin: 0; }
+#career a { color: inherit; text-decoration: none; }
+#career :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#career nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px,3vw,52px);
+  height: clamp(80px,7vw,104px);
+  border-bottom: var(--rule);
+  font-size: 15px;
+  letter-spacing: -.025em;
+}
+#career .monogram { width: 46px; margin-right: auto; }
+#career nav a { padding-block: 12px; }
+#career nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+#career #visit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--type);
+  color: var(--paper);
+  font: inherit;
+  letter-spacing: inherit;
+  border: 0;
+  padding: 12px 21px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+#career #visit::after {
+  content: "";
+  width: 12px;
+  height: 16px;
+  border: 1.5px solid;
+  background: linear-gradient(75deg,currentColor 47%, transparent 49%);
+}
+#career #visit:hover { background: #ad3013; }
+#career header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(38px,3.2vw,58px);
+}
+#career .eyebrow, #career .index {
+  font: 500 12px/1.4 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+#career .location { display: flex; align-items: center; gap: 10px; }
+#career h1 {
+  font-size: min(11.45vw,169px);
+  line-height: 1.02;
+  letter-spacing: -.073em;
+  margin: .1em 0 .17em -.055em;
+  white-space: nowrap;
+}
+#career p { font-size: clamp(22px,2.15vw,32px); line-height: 1.22; letter-spacing: -.04em; }
+#career header p { max-width: 22em; text-wrap: balance; }
+#career em { font-family: Georgia, "Times New Roman", serif; font-size: 1.09em; }
+#career .coil { width: 34%; flex: none; color: var(--accent); overflow: visible; }
+#career #projects h2 { padding-bottom: 15px; border-bottom: 1px solid; }
+#career #projects a {
+  display: grid;
+  grid-template-columns: 5% auto 1fr 36% auto;
+  gap: 1.5%;
+  align-items: center;
+  padding: clamp(18px,1.45vw,24px) 0;
+  border-bottom: var(--rule);
+}
+#career .index, #career #projects span:last-child { color: #595952; }
+#career #projects svg { width: clamp(42px,4vw,58px); border-radius: 23%; color: var(--type); }
+#career .result { background: #bce6b4; }
+#career .edge { background: #ff9464; }
+#career .stock { background: #b6cefa; }
+#career strong, #career footer a { font-size: clamp(24px,2.4vw,36px); font-weight: 500; letter-spacing: -.05em; }
+#career :is(section,footer) a::after {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(currentColor,currentColor) right top / 80% 2px no-repeat,
+    linear-gradient(currentColor,currentColor) right top / 2px 80% no-repeat,
+    linear-gradient(135deg,transparent 46%, currentColor 47% 53%, transparent 54%);
+  transition: transform .2s;
+}
+#career :is(section,footer) a:hover::after { transform: translate(2px,-2px); color: var(--accent); }
+#career #about, #career footer {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  align-items: baseline;
+  padding-block: clamp(48px,6vw,100px);
+  border-bottom: var(--rule);
+}
+#career #about p { max-width: 26em; }
+#career footer a { display: flex; align-items: center; justify-content: space-between; }
+@media (max-width: 760px) {
+  #career .folio { width: 90%; }
+  #career nav { height: 72px; font-size: clamp(12px,3.35vw,15px); gap: 3.4vw; }
+  #career .monogram { width: 8vw; }
+  #career #visit { padding: 11px 13px; gap: 7px; }
+  #career #visit::after { width: 9px; height: 13px; }
+  #career header { position: relative; padding: 50px 0 44px; }
+  #career .coil { position: absolute; width: 25%; right: 0; top: 30px; }
+  #career h1 { font-size: 14.3vw; margin: .34em 0 .32em -.045em; }
+  #career header p { font-size: clamp(19px,5.1vw,26px); }
+  #career .eyebrow { font-size: 11px; }
+  #career #projects a { grid-template-columns: auto 1fr auto; gap: 2px 14px; }
+  #career .index { display: none; }
+  #career #projects svg, #career #projects a::after { grid-row: 1 / 3; }
+  #career #projects a::after { grid-column: 3; }
+  #career :is(section,footer) a::after { width: 17px; height: 17px; }
+  #career #projects span:last-child { font-size: 14px; }
+  #career strong { font-size: clamp(21px,5.6vw,26px); line-height: 1.2; }
+  #career #about, #career footer { grid-template-columns: 1fr; gap: 20px; padding-block: 38px; }
+}
+@media (max-width: 360px) {
+  #career #visit::after { display: none; }
+  #career nav { gap: 2.6vw; }
+}
+#career #about p+p{margin-top:1.1em;font-size:.77em;line-height:1.43}
+#loader,.hint,.bl,#exit-soko,body:not(.entered) .hud,body:not(.entered) #remote,body.parked .hud,body.parked #remote{display:none!important}
+#opening{position:fixed;inset:0;z-index:35;background:#100f0e;width:100%;height:100%;object-fit:contain}
+#skip{position:fixed;z-index:37;top:16px;right:18px}
+#remote{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;background:#151410ed;border:1px solid #ffffff22;z-index:10;border-radius:24px;max-width:96vw;width:max-content;padding:3px;flex-wrap:wrap;box-shadow:0 6px 30px #0003}
+#remote[hidden],body:has(#panel.open) #remote{display:none}
+#remote button,#remote a{border:none;background:none;padding:0 13px;color:#fff9e8;cursor:pointer;text-decoration:none;font:500 13px var(--f-display);height:40px;display:inline-flex;align-items:center;border-radius:20px}
+#remote :is(button,a):hover,#remote .chosen{background:#f3ebd7;color:#202019}
+#remote button:disabled{opacity:.4}
+body[data-place]:not([data-place=""]) :is(.hud,#bubble,#tip){display:none}
+body[data-place=tv] #gl{cursor:crosshair}
+#caption{bottom:88px}
+body.parked #css3d,body.parked #gl{display:none}
+@media(max-width:720px){
+ .tl .card,.brand small{display:none}
+ .tr{max-width:66vw;gap:3px}
+ .tr .btn{padding:8px 5px}
+ .brand{font-size:11px}
+ #remote button,#remote a{font-size:12px;padding:0 8px}
+ #caption{top:auto;bottom:100px}
+}
+#reader{position:fixed;inset:10px 2vw auto;width:96vw;height:calc(100dvh - 124px);z-index:8;border:none;border-radius:12px;background:white}
 </style>
 </head>
 <body>
+<main id="career">
+  <div class="folio">
+    <nav aria-label="Portfolio">
+      <svg class="monogram" viewBox="0 0 64 36" aria-label="KO" role="img">
+        <path fill="currentColor" fill-rule="evenodd" d="M0 1h9v13L21 1h12L18 17l15 18H21L9 20v15H0ZM46 0a18 18 0 1 0 0 36 18 18 0 1 0 0-36m0 9a9 9 0 1 1 0 18 9 9 0 1 1 0-18"/>
+      </svg>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button id="visit">Enter room</button>
+    </nav>
+    <header>
+      <div>
+        <div class="eyebrow location">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18M3 5h14M3 15h14"/>
+          </svg>
+          Nairobi, Kenya
+        </div>
+        <h1>Kerry Obai</h1>
+        <p>Full-stack engineer building tools for <em>markets</em> and <em>sports analytics.</em></p>
+      </div>
+      <svg class="coil" viewBox="0 0 380 320" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+        <g transform="translate(190 160) rotate(-32)">
+          <defs><ellipse id="career-loop" rx="68" ry="114"/></defs>
+          <use href="#career-loop" transform="translate(-107.0 0.0) rotate(-90.0)"/>
+          <use href="#career-loop" transform="translate(-103.2 2.4) rotate(-86.8)"/>
+          <use href="#career-loop" transform="translate(-99.4 4.7) rotate(-83.6)"/>
+          <use href="#career-loop" transform="translate(-95.5 6.9) rotate(-80.4)"/>
+          <use href="#career-loop" transform="translate(-91.7 9.1) rotate(-77.1)"/>
+          <use href="#career-loop" transform="translate(-87.9 11.2) rotate(-73.9)"/>
+          <use href="#career-loop" transform="translate(-84.1 13.1) rotate(-70.7)"/>
+          <use href="#career-loop" transform="translate(-80.2 14.8) rotate(-67.5)"/>
+          <use href="#career-loop" transform="translate(-76.4 16.4) rotate(-64.3)"/>
+          <use href="#career-loop" transform="translate(-72.6 17.8) rotate(-61.1)"/>
+          <use href="#career-loop" transform="translate(-68.8 18.9) rotate(-57.9)"/>
+          <use href="#career-loop" transform="translate(-65.0 19.8) rotate(-54.6)"/>
+          <use href="#career-loop" transform="translate(-61.1 20.5) rotate(-51.4)"/>
+          <use href="#career-loop" transform="translate(-57.3 20.9) rotate(-48.2)"/>
+          <use href="#career-loop" transform="translate(-53.5 21.0) rotate(-45.0)"/>
+          <use href="#career-loop" transform="translate(-49.7 20.9) rotate(-41.8)"/>
+          <use href="#career-loop" transform="translate(-45.9 20.5) rotate(-38.6)"/>
+          <use href="#career-loop" transform="translate(-42.0 19.8) rotate(-35.4)"/>
+          <use href="#career-loop" transform="translate(-38.2 18.9) rotate(-32.1)"/>
+          <use href="#career-loop" transform="translate(-34.4 17.8) rotate(-28.9)"/>
+          <use href="#career-loop" transform="translate(-30.6 16.4) rotate(-25.7)"/>
+          <use href="#career-loop" transform="translate(-26.8 14.8) rotate(-22.5)"/>
+          <use href="#career-loop" transform="translate(-22.9 13.1) rotate(-19.3)"/>
+          <use href="#career-loop" transform="translate(-19.1 11.2) rotate(-16.1)"/>
+          <use href="#career-loop" transform="translate(-15.3 9.1) rotate(-12.9)"/>
+          <use href="#career-loop" transform="translate(-11.5 6.9) rotate(-9.6)"/>
+          <use href="#career-loop" transform="translate(-7.6 4.7) rotate(-6.4)"/>
+          <use href="#career-loop" transform="translate(-3.8 2.4) rotate(-3.2)"/>
+          <use href="#career-loop" transform="translate(0.0 0.0) rotate(0.0)"/>
+          <use href="#career-loop" transform="translate(3.8 -2.4) rotate(3.2)"/>
+          <use href="#career-loop" transform="translate(7.6 -4.7) rotate(6.4)"/>
+          <use href="#career-loop" transform="translate(11.5 -6.9) rotate(9.6)"/>
+          <use href="#career-loop" transform="translate(15.3 -9.1) rotate(12.9)"/>
+          <use href="#career-loop" transform="translate(19.1 -11.2) rotate(16.1)"/>
+          <use href="#career-loop" transform="translate(22.9 -13.1) rotate(19.3)"/>
+          <use href="#career-loop" transform="translate(26.8 -14.8) rotate(22.5)"/>
+          <use href="#career-loop" transform="translate(30.6 -16.4) rotate(25.7)"/>
+          <use href="#career-loop" transform="translate(34.4 -17.8) rotate(28.9)"/>
+          <use href="#career-loop" transform="translate(38.2 -18.9) rotate(32.1)"/>
+          <use href="#career-loop" transform="translate(42.0 -19.8) rotate(35.4)"/>
+          <use href="#career-loop" transform="translate(45.9 -20.5) rotate(38.6)"/>
+          <use href="#career-loop" transform="translate(49.7 -20.9) rotate(41.8)"/>
+          <use href="#career-loop" transform="translate(53.5 -21.0) rotate(45.0)"/>
+          <use href="#career-loop" transform="translate(57.3 -20.9) rotate(48.2)"/>
+          <use href="#career-loop" transform="translate(61.1 -20.5) rotate(51.4)"/>
+          <use href="#career-loop" transform="translate(65.0 -19.8) rotate(54.6)"/>
+          <use href="#career-loop" transform="translate(68.8 -18.9) rotate(57.9)"/>
+          <use href="#career-loop" transform="translate(72.6 -17.8) rotate(61.1)"/>
+          <use href="#career-loop" transform="translate(76.4 -16.4) rotate(64.3)"/>
+          <use href="#career-loop" transform="translate(80.2 -14.8) rotate(67.5)"/>
+          <use href="#career-loop" transform="translate(84.1 -13.1) rotate(70.7)"/>
+          <use href="#career-loop" transform="translate(87.9 -11.2) rotate(73.9)"/>
+          <use href="#career-loop" transform="translate(91.7 -9.1) rotate(77.1)"/>
+          <use href="#career-loop" transform="translate(95.5 -6.9) rotate(80.4)"/>
+          <use href="#career-loop" transform="translate(99.4 -4.7) rotate(83.6)"/>
+          <use href="#career-loop" transform="translate(103.2 -2.4) rotate(86.8)"/>
+          <use href="#career-loop" transform="translate(107.0 -0.0) rotate(90.0)"/>
+        </g>
+      </svg>
+    </header>
+    <section id="projects" aria-labelledby="work-heading">
+      <h2 class="eyebrow" id="work-heading">Selected projects</h2>
+      <a href="https://sokoresult.com">
+        <span class="index">01</span>
+        <svg class="result" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 30l10-11 7 6 13-14M28 11h11v11" stroke="currentColor" fill="none" stroke-width="4"/><path d="M10 38h28" stroke="currentColor" stroke-width="3"/></svg>
+        <strong>SokoResult</strong><span>Kenyan prediction markets</span>
+      </a>
+      <a href="https://nba-edge-finder-five.vercel.app/#props">
+        <span class="index">02</span>
+        <svg class="edge" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><g transform="rotate(32 24 24)"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9v30M13 14q14 10 0 20M35 14q-14 10 0 20"/></g></svg>
+        <strong>NBA Edge Finder</strong><span>Player projections &amp; props</span>
+      </a>
+      <a href="https://soko-stock.vercel.app">
+        <span class="index">03</span>
+        <svg class="stock" viewBox="0 0 48 48" stroke="currentColor" aria-hidden="true"><path d="M14 16v22M24 8v24M34 12v23" stroke-width="2"/><path d="M14 21v12M24 12v13M34 18v12" stroke-width="6"/></svg>
+        <strong>Soko Stock</strong><span>Market data dashboard</span>
+      </a>
+    </section>
+    <section id="about">
+      <h2 class="eyebrow">About</h2>
+      <div><p>I’m an electrical engineering student in Nairobi and the founder of SokoResult. I work across the stack, from the rules that price a prediction market to the screen where you make your call.</p>
+        <p><b>SokoResult</b> brings Kenyan news and market prices together. I built the trading logic and the interface so readers can see what people think will happen as a story unfolds.</p>
+        <p><b>NBA Edge Finder</b> puts player projections beside the listed lines. I built the comparison view so you can spot a gap, then check recent form before trusting it.</p></div>
+    </section>
+    <footer id="contact">
+      <h2 class="eyebrow">Contact</h2>
+      <a href="https://github.com/kerry04">GitHub @kerry04</a>
+    </footer>
+  </div>
+</main>
+<video id="opening" data-src="" muted playsinline hidden></video><button id="skip" class="btn" hidden>Skip to projects</button>
   <div id="loader" role="dialog" aria-label="Loading Kerry's Room">
     <div class="load-inner">
       <div class="label" style="margin-bottom:14px">Nairobi · live</div>
@@ -188,7 +459,7 @@
   <div class="hint">Drag to look around · click anything to learn about it · drag the ball to throw it</div>
 
   <noscript><p style="padding:24px">Kerry's Room needs JavaScript and WebGL.</p></noscript>
-  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/entry.js"></script>
   <script>setTimeout(function(){document.body.classList.add('hint-gone')}, 16000);</script>
 </body>
 </html>

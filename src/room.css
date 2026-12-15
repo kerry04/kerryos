@@ -1,0 +1,21 @@
+#loader,.hint,.bl,#exit-soko,body:not(.entered) .hud,body:not(.entered) #remote,body.parked .hud,body.parked #remote{display:none!important}
+#opening{position:fixed;inset:0;z-index:35;background:#100f0e;width:100%;height:100%;object-fit:contain}
+#skip{position:fixed;z-index:37;top:16px;right:18px}
+#remote{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;background:#151410ed;border:1px solid #ffffff22;z-index:10;border-radius:24px;max-width:96vw;width:max-content;padding:3px;flex-wrap:wrap;box-shadow:0 6px 30px #0003}
+#remote[hidden],body:has(#panel.open) #remote{display:none}
+#remote button,#remote a{border:none;background:none;padding:0 13px;color:#fff9e8;cursor:pointer;text-decoration:none;font:500 13px var(--f-display);height:40px;display:inline-flex;align-items:center;border-radius:20px}
+#remote :is(button,a):hover,#remote .chosen{background:#f3ebd7;color:#202019}
+#remote button:disabled{opacity:.4}
+body[data-place]:not([data-place=""]) :is(.hud,#bubble,#tip){display:none}
+body[data-place=tv] #gl{cursor:crosshair}
+#caption{bottom:88px}
+body.parked #css3d,body.parked #gl{display:none}
+@media(max-width:720px){
+ .tl .card,.brand small{display:none}
+ .tr{max-width:66vw;gap:3px}
+ .tr .btn{padding:8px 5px}
+ .brand{font-size:11px}
+ #remote button,#remote a{font-size:12px;padding:0 8px}
+ #caption{top:auto;bottom:100px}
+}
+#reader{position:fixed;inset:10px 2vw auto;width:96vw;height:calc(100dvh - 124px);z-index:8;border:none;border-radius:12px;background:white}

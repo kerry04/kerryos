@@ -113,13 +113,24 @@ function retarget(clip, bones, name, { restQ, restP, srcQ }) {
     if (prop === 'position') {
       if (k !== 'hips') continue; // only the hips translate
       const v = t.values, rp = restP[k] || bone.position;
-      const y0 = v[1];
+      const x0 = v[0], y0 = v[1], z0 = v[2];
       // keep the clip's bounce (vertical change from its first frame), scaled to Kerry,
-      // and drop horizontal root motion entirely
+      // remove net travel while retaining weight shifts within the cycle
       const scale = Math.abs(y0) > 1e-4 && Math.abs(rp.y / y0) > 0.2 && Math.abs(rp.y / y0) < 5 ? rp.y / y0 : 1;
+      const stride = name === 'walk' || name === 'jog';
+      const dx = v[v.length - 3] - x0, dz = v[v.length - 1] - z0;
+      const duration = t.times[t.times.length - 1] - t.times[0];
+      const distance = Math.hypot(dx, dz) * Math.abs(scale);
+      if (stride && duration > 0 && distance > 0.3) {
+        clip.travelSpeed = distance / duration;
+      }
+      const sway = stride || name === 'dance';
       for (let i = 0; i < v.length; i += 3) {
         const dy = clamp((v[i + 1] - y0) * scale, -0.6 * Math.abs(rp.y), 0.35 * Math.abs(rp.y));
-        v[i] = rp.x; v[i + 1] = rp.y + dy; v[i + 2] = rp.z;
+        const phase = duration > 0 ? (t.times[i / 3] - t.times[0]) / duration : 0;
+        v[i] = rp.x + (sway ? clamp((v[i] - x0 - phase * dx) * scale, -0.12, 0.12) : 0);
+        v[i + 1] = rp.y + dy;
+        v[i + 2] = rp.z + (name === 'dance' ? clamp((v[i + 2] - z0 - phase * dz) * scale, -0.12, 0.12) : 0);
       }
     }
     t.name = `${bone.name}.${prop}`;
@@ -183,6 +194,11 @@ class Character {
     this.spineFwd = this.localAxis(bones.spine1 || bones.spine, new THREE.Vector3(0, 0, 1));
     this.chestFwd = this.localAxis(bones.spine2 || bones.spine1, new THREE.Vector3(0, 0, 1));
 
+    // The mixer skips unchanged tracks. Restore the clean clip pose before
+    // sampling again so IK and breathing never accumulate on those bones.
+    this.clipPose = Object.values(bones).map(b => [b, b.quaternion.clone()]);
+    this.clipHips = bones.hips?.position.clone();
+
     // procedural layer state
     this.p = {
       seat: null, seatW: 0,            // world position for hips
@@ -218,7 +234,7 @@ class Character {
   has(name) { return !!this.actions[name]; }
 
   // world-space helpers ------------------------------------------------------
-  toWorld(local, out = new THREE.Vector3()) { return out.copy(local).applyMatrix4(this.root.matrixWorld); }
+  toWorld(local, out = new THREE.Vector3()) { return this.root.localToWorld(out.copy(local)); }
   wp(name, out = new THREE.Vector3()) { return this.bones[name] ? this.bones[name].getWorldPosition(out) : out.set(0, 0, 0); }
 
   aim(bone, child, dirWorld, weight = 1) {
@@ -277,7 +293,11 @@ class Character {
   // --------------------------------------------------------------------------
   update(dt) {
     this.time += dt;
+    for (const [bone, q] of this.clipPose) bone.quaternion.copy(q);
+    this.bones.hips?.position.copy(this.clipHips);
     this.mixer.update(dt);
+    for (const [bone, q] of this.clipPose) q.copy(bone.quaternion);
+    this.clipHips?.copy(this.bones.hips.position);
     this.root.updateMatrixWorld(true);
     if (!this.ok) return this.updateCapsule();
     const B = this.bones, P = this.p;
@@ -307,7 +327,7 @@ class Character {
       const dir = up.clone().multiplyScalar(Math.cos(P.lean)).addScaledVector(fwd, Math.sin(P.lean));
       const chain = [B.spine, B.spine1, B.spine2].filter(Boolean);
       for (const b of chain) {
-        const child = b.children.find((c) => c.isBone) || null;
+        const child = chain[chain.indexOf(b) + 1] || B.neck || B.head;
         if (child) this.aim(b, child, dir, 0.45);
       }
     }
@@ -315,7 +335,8 @@ class Character {
     // 3) legs
     const legW = P.feet.w;
     if (legW > 0 || P.crouch > 0) {
-      const tl = P.feet.l || footL, tr = P.feet.r || footR;
+      const tl = legW && P.feet.l ? P.feet.l : footL;
+      const tr = legW && P.feet.r ? P.feet.r : footR;
       const fwd = new THREE.Vector3(0, 0, 1).transformDirection(this.root.matrixWorld);
       const kneeL = B.leftleg.getWorldPosition(new THREE.Vector3()).addScaledVector(fwd, 1);
       const kneeR = B.rightleg.getWorldPosition(new THREE.Vector3()).addScaledVector(fwd, 1);

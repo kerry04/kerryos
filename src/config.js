@@ -1,7 +1,7 @@
 // Asset paths. In local test mode (served from localhost) the character and
 // its clips come from three.js' Mixamo sample rigs so the pose system can be
 // exercised without Kerry's own models.
-const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !new URLSearchParams(location.search).has('real');
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('sample');
 
 export const ASSETS = {
   character: LOCAL ? 'assets/test/Xbot.glb' : 'assets/kerry-human.glb',
@@ -37,7 +37,7 @@ export const IS_LOCAL = LOCAL;
 
 export const LINKS = {
   github: 'https://github.com/kerry04',
-  soko: LOCAL ? '/test/frame.html' : 'https://sokoresult.com',
+  soko: 'https://sokoresult.com',
   stock: 'https://soko-stock.vercel.app',
   kerryos: 'https://github.com/kerry04/kerryos',
 };
@@ -157,7 +157,7 @@ export const SPOTS = {
     title: 'Nairobi',
     kind: 'Live view',
     body: [
-      'The sky follows the real time in Nairobi. Come back at night and the city lights are on.',
+      'Choose Night to see Nairobi after dark, or Dusk to bring the sunset back.',
     ],
     audio: 'tour-city',
   },
@@ -180,12 +180,12 @@ export const TOUR_LINES = {
   deck: "This is Field Deck 01, a cyberdeck Kerry built himself: a full desktop PC in a printed case, with a salvaged 4K laptop panel and a power bank that runs it for about two hours. He uses it to run me. I read, draft and prepare things on my own, but anything that sends, spends or books waits for his one-tap approval.",
   rack: "This rack is the KerryOS host. It boots a real, disposable Linux desktop in your browser, one visitor at a time, with outbound traffic locked to an allowlist.",
   board: "The whiteboard has the pricing rule behind every SokoResult market, and what's shipping next. When he's in a building mood, he thinks here before he types.",
-  window: "Out the window is Nairobi. The sky follows the real time here, so come back at night and the city lights will be on.",
+  window: "Out the window is Nairobi. Switch from dusk to night and watch the city lights come on.",
   poster: "The poster is for the next big game he's waiting on.",
-  tv: "Here’s the remote. After the tour, open TV to switch between Kerry’s projects, take five penalties or drive through the city at night. Music takes you back to his playlist.",
+  tv: "This is the PS5 corner. Open the TV for a night drive on the Nairobi Expressway. Play the music, or pick a track on Spotify.",
   shelf: "On the shelf, the mini PC is where the Virtual Web PC experiment started: a full computer streamed into a browser tab. That project led to KerryOS.",
   guitar: "When he picks up the guitar, he fingerpicks House of the Rising Sun. Every note is synthesized right here in your browser.",
-  hoop: "Your turn after the tour. Drag the ball for a free throw or choose Shoot and time your release. Watch the rim and the net.",
+  hoop: "Your turn after the tour. Choose Shoot, swipe up to set the arc and release. Watch the rim and the net.",
   jersey: "Obai, number ten. Manchester City colours above the bed. Pick Home, Away or Third in Kits and the room remembers your choice.",
   bed: "And the bed. He sleeps when his energy runs out, and more readily late at night.",
   outro: "That's the room. Click anything to look closer, or just watch for a while and see what Kerry gets up to.",

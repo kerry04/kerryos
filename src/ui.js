@@ -45,7 +45,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
   // --------------------------------------------------------- camera flight
   let flight = null;
   function flyTo(pos, target, dur = 1.3) {
-    flight = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone(), t: 0, dur };
+    flight = { started:performance.now(), p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone(), t: 0, dur };
   }
   function flyToSpot(id) {
     if (id === 'kerry') {
@@ -75,7 +75,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
       const a = document.createElement('a'); a.href = LINKS[key]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label + ' ↗'; links.appendChild(a);
     });
     if (s.live) {
-      const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Use it here'; b.onclick = () => useSoko(true); links.prepend(b);
+      const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Use it here'; b.onclick = () => remote.open('soko'); links.prepend(b);
     }
     panel.dataset.id = id;
     panel.querySelector('.music')?.remove();
@@ -125,15 +125,21 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
     sokoSurf.on = true; sokoSurf.obj.visible = true;
     iframe.src = LINKS.soko;
   }
-  let using = false;
-  function useSoko(on) {
-    using = on;
-    document.body.classList.toggle('using-soko', on);
-    renderer.domElement.style.pointerEvents = on ? 'none' : '';
-    if (on) { flyTo(new THREE.Vector3(-1.6, 1.33, -2.05), new THREE.Vector3(-1.6, 1.33, -2.82), 1.1); closePanel(); }
-    else flyTo(new THREE.Vector3(...VIEWS.soko[0]), new THREE.Vector3(...VIEWS.soko[1]));
+  let using=false;
+  function website([name, url]){
+    if(innerWidth<720){iframe.id='reader';document.body.append(iframe)}else frameWrap.append(iframe);
+    sokoSurf.on=sokoSurf.obj.visible=true;
+    iframe.title=name+' (live)';
+    if(iframe.src!==url) iframe.src=url;
   }
-  $('#exit-soko').onclick = () => useSoko(false);
+  function useScreen(on){
+    using=on;
+    if(!on){sokoSurf.on=sokoSurf.obj.visible=false;iframe.removeAttribute("src")}
+    if(!on&&iframe.id){iframe.removeAttribute('id');frameWrap.append(iframe)}
+    renderer.domElement.style.pointerEvents=on?'none':'';
+    frameWrap.style.pointerEvents=on?'auto':'none';
+    tvWrap.style.pointerEvents='none';
+  }
 
   // Spotify on the TV
   const tvWrap = document.createElement('div');
@@ -184,6 +190,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
   function syncMusic(dt) {
     const brain = ui.brain; if (!brain) return;
     const st = music.state;
+    if(remote.watching){if(st.on)music.stop();return}
     music.setAudible(!!audio.ctx && !audio.muted);
     if (brain.activity !== kerryMusic.lastAct) { kerryMusic.lastAct = brain.activity; kerryMusic.visitorOff = false; }
     kerryMusic.check -= dt; if (kerryMusic.check > 0) return;
@@ -258,6 +265,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
     return hits[0] || null;
   }
   renderer.domElement.addEventListener('pointermove', (ev) => {
+    if(remote.busy)return;
     if (drag) { dragMove(ev); return; }
     const now = performance.now(); if (now - lastMove < 40) return; lastMove = now;
     const h = pick(ev);
@@ -273,11 +281,13 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
   renderer.domElement.addEventListener('pointerleave', () => { tip.hidden = true; });
   let downAt = null;
   renderer.domElement.addEventListener('pointerdown', (ev) => {
+    if(remote.busy)return;
     downAt = { x: ev.clientX, y: ev.clientY, t: performance.now() };
     const h = pick(ev);
     if (h && h.object.userData.isBall && ball.isFree()) startDrag(ev, h.point);
   });
   renderer.domElement.addEventListener('pointerup', (ev) => {
+    if(remote.busy)return;
     if (drag) { endDrag(); return; }
     if (!downAt) return;
     const moved = Math.hypot(ev.clientX - downAt.x, ev.clientY - downAt.y);
@@ -289,7 +299,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
     if (!id) return;
     stopTour();
     remote.home();
-    if (['jersey','tv','hoop'].includes(id)) return remote.open(id);
+    if (['jersey','tv','hoop','soko','stock'].includes(id)) return remote.open(id);
     if (id === 'kerry') { ui.brain?.poke(); }
     flyToSpot(id);
     openPanel(id);
@@ -410,7 +420,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
   }
   $('#tour-btn').onclick = () => {
     if (ui.tour) { stopTour(); flyTo(HOME.pos, HOME.target); closePanel(); return; }
-    ui.following=false; $('#follow-btn').setAttribute('aria-pressed','false');
+    remote.home();ui.following=false; $('#follow-btn').setAttribute('aria-pressed','false');
     ui.tour = true; tourIdx = -1;
     $('#tour-btn').textContent = 'Stop tour';
     $('#tour-btn').setAttribute('aria-pressed', 'true');
@@ -433,19 +443,21 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
   // --------------------------------------------------------- frame
   const fmtNeed = (v) => `${Math.round(v * 100)}%`;
   let hudT = 0;
-  const remote = lounge({room,ball,ui,audio,
+  const remote = lounge({room,ball,ui,audio,scene,camera,renderer,controls,flyTo,website,
     focus(id){
       closePanel();ui.following=false;$('#follow-btn').setAttribute('aria-pressed','false');
+      useScreen(id==='soko');
       if(id==='music'){flyToSpot('tv');openPanel('tv');return}
-      if(id==='links')return;
-      if(id==='tv'){
-        const target=room.props.tvCenter.clone();
-        flyTo(target.clone().add(new THREE.Vector3(Math.max(1.95,2.65/camera.aspect),.08,0)),target);
-      }else if(id==='hoop'){
-        flyTo(new THREE.Vector3(.75,1.85,2),new THREE.Vector3(.75,1.92,-2.52));
-      }else flyToSpot(id);
+      if(id==='tv'||id==='soko'){
+        const desk=id==='soko';
+        const mesh=desk?room.props.sokoScreen:room.props.tvScreen;
+        const target=mesh.getWorldPosition(new THREE.Vector3());
+        const dist=(desk?.349:.816)*Math.max(1.42,1.98/camera.aspect)/(2*Math.tan(camera.fov*Math.PI/360));
+        controls.minDistance=.22;
+        flyTo(target.clone().add(new THREE.Vector3(desk?0:dist,.003,desk?dist:.025*dist)),target,1.05);
+      }else if(id!=='hoop')flyToSpot(id);
     },
-    leave(){flyTo(HOME.pos,HOME.target)},
+    leave(){useScreen(false);flyTo(HOME.pos,HOME.target)},
     tour(step){
       if(step==='exit')return $('#tour-btn').click();
       epoch++;clearTimeout(tourTimer);synth?.cancel();
@@ -456,7 +468,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
   function update(dt) {
     remote.step(dt);
     if (flight) {
-      flight.t = Math.min(flight.dur, flight.t + dt);
+      flight.t = Math.min(flight.dur, Math.max(flight.t + dt, (performance.now()-flight.started)/1000));
       const k = easeInOut(flight.t / flight.dur);
       camera.position.lerpVectors(flight.p0, flight.p1, k);
       controls.target.lerpVectors(flight.t0, flight.t1, k);
@@ -467,7 +479,7 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
       const head = kerry.wp('hips');
       controls.target.lerp(head.clone().add(new THREE.Vector3(0, 0.3, 0)), 1 - Math.exp(-dt * 2.5));
     }
-    controls.enabled = !flight && !drag && !using;
+    controls.enabled = !flight && !drag && !using && !remote.busy;
     controls.update();
     // keep the target inside the room
     controls.target.x = clamp(controls.target.x, ROOM.minX + 0.2, ROOM.maxX - 0.2);
@@ -506,5 +518,5 @@ export function createUI({ renderer, camera, scene, room, kerry, ball, audio, sc
     }
   }
 
-  return Object.assign(ui, { update, renderLive, flyTo, flyToSpot, openPanel, enableLive, cssRenderer, music, setSize(w, h) { cssRenderer.setSize(w, h); } });
+  return Object.assign(ui, { remote, update, renderLive, flyTo, flyToSpot, openPanel, enableLive, cssRenderer, music, setSize(w, h) { cssRenderer.setSize(w, h); } });
 }

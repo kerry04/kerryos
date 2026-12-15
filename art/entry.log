@@ -1,0 +1,541 @@
+SHOT 0.000s frame 1 Stair climb
+SHOT 1.333s frame 33 Approach
+SHOT 2.333s frame 57 Door release
+SHOT 3.875s frame 94 Open
+SHOT 4.375s frame 106 Fade starts
+SHOT 5.583s frame 135 Wall clear
+SHOT 6.417s frame 155 Pull back
+SHOT 7.500s frame 181 Settle
+SHOT 8.000s frame 193 End
+Info: Saved "entry.blend"
+REOPEN 1 0.0 (4.349999904632568, -5.360000133514404, -0.3199999928474426)
+REOPEN 94 -1.675516128540039 (3.940000057220459, -1.4299999475479126, 1.559999942779541)
+REOPEN 193 0.0 (5.400000095367432, -6.099999904632568, 4.150000095367432)
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+04:17:29 | INFO: Starting glTF 2.0 export
+04:17:29 | INFO: Extracting primitive: Cube
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.001
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.002
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.003
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.004
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.005
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.006
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.007
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.008
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.009
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.010
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.011
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.012
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.013
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.014
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.015
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.016
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.017
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.018
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.019
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.020
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.021
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.022
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.023
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.024
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.025
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.026
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.027
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.028
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.029
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.030
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.031
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.032
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.033
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.034
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.035
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.036
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.037
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.038
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.039
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.040
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.041
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.042
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.043
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.044
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.045
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.046
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.047
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.048
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.049
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.050
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.051
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.052
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.053
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.054
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.055
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.056
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.057
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.058
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.059
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.060
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.061
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.062
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.063
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.064
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.065
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.066
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.067
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.068
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.069
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.070
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.071
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.001
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.002
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.003
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.004
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.005
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.006
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.007
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.008
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.009
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.010
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.011
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.072
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.073
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.074
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.075
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.076
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.077
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.078
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.079
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.080
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.081
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.082
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.083
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.084
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.012
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.013
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.014
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.015
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.016
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.017
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.018
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.019
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.020
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.021
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.022
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.023
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.085
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.086
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.089
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.087
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.088
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.090
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.091
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.092
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.093
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.094
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.095
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.096
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.038
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.039
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.040
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.025
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.027
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.032
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.034
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.109
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.123
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.110
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.028
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.035
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.124
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.030
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.037
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.097
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.098
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.099
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.100
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.101
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.102
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.103
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.104
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.105
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.106
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.107
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.108
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.111
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.112
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.113
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.114
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.115
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.116
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.117
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.118
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.119
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.120
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.121
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cube.122
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.024
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.026
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.031
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.033
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.029
+04:17:29 | INFO: Primitives created: 1
+04:17:29 | INFO: Extracting primitive: Cylinder.036
+04:17:29 | INFO: Primitives created: 1
+04:17:31 | INFO: Finished glTF 2.0 export in 1.714613914489746 s
+
+
+FBX export starting... '/workspace/scratch/3b3d6b4caf67/room/art/entry.fbx'
+export finished in 1.1532 sec.
+04:17:32 | INFO: Data are loaded, start creating Blender stuff
+04:17:32 | INFO: Blender create Mesh node Cube
+04:17:32 | INFO: Blender create Mesh node Cube.001
+04:17:32 | INFO: Blender create Mesh node Cube.002
+04:17:32 | INFO: Blender create Mesh node Cube.003
+04:17:32 | INFO: Blender create Mesh node Cube.004
+04:17:32 | INFO: Blender create Mesh node Cube.005
+04:17:32 | INFO: Blender create Mesh node Cube.006
+04:17:32 | INFO: Blender create Mesh node Cube.007
+04:17:32 | INFO: Blender create Mesh node Cube.008
+04:17:32 | INFO: Blender create Mesh node Cube.009
+04:17:32 | INFO: Blender create Mesh node Cube.010
+04:17:32 | INFO: Blender create Mesh node Cube.011
+04:17:32 | INFO: Blender create Mesh node Cube.012
+04:17:32 | INFO: Blender create Mesh node Cube.013
+04:17:32 | INFO: Blender create Mesh node Cube.014
+04:17:32 | INFO: Blender create Mesh node Cube.015
+04:17:32 | INFO: Blender create Mesh node Cube.016
+04:17:32 | INFO: Blender create Mesh node Cube.017
+04:17:32 | INFO: Blender create Mesh node Cube.018
+04:17:32 | INFO: Blender create Mesh node Cube.019
+04:17:32 | INFO: Blender create Mesh node Cube.020
+04:17:32 | INFO: Blender create Mesh node Cube.021
+04:17:32 | INFO: Blender create Mesh node Cube.022
+04:17:32 | INFO: Blender create Mesh node Cube.023
+04:17:32 | INFO: Blender create Mesh node Cube.024
+04:17:32 | INFO: Blender create Mesh node Cube.025
+04:17:32 | INFO: Blender create Mesh node Cube.026
+04:17:32 | INFO: Blender create Mesh node Cube.027
+04:17:32 | INFO: Blender create Mesh node Cube.028
+04:17:32 | INFO: Blender create Mesh node Cube.029
+04:17:32 | INFO: Blender create Mesh node Cube.030
+04:17:32 | INFO: Blender create Mesh node Cube.031
+04:17:32 | INFO: Blender create Mesh node Cube.032
+04:17:32 | INFO: Blender create Mesh node Cube.033
+04:17:32 | INFO: Blender create Mesh node Cube.034
+04:17:32 | INFO: Blender create Mesh node Cube.035
+04:17:32 | INFO: Blender create Mesh node Cube.036
+04:17:32 | INFO: Blender create Mesh node Cube.037
+04:17:32 | INFO: Blender create Mesh node Cube.038
+04:17:32 | INFO: Blender create Mesh node Cube.039
+04:17:32 | INFO: Blender create Mesh node Cube.040
+04:17:32 | INFO: Blender create Mesh node Cube.041
+04:17:32 | INFO: Blender create Mesh node Cube.042
+04:17:32 | INFO: Blender create Mesh node Cube.043
+04:17:32 | INFO: Blender create Mesh node Cube.044
+04:17:32 | INFO: Blender create Mesh node Cube.045
+04:17:32 | INFO: Blender create Mesh node Cube.046
+04:17:32 | INFO: Blender create Mesh node Cube.047
+04:17:32 | INFO: Blender create Mesh node Cube.048
+04:17:32 | INFO: Blender create Mesh node Cube.049
+04:17:32 | INFO: Blender create Mesh node Cube.050
+04:17:32 | INFO: Blender create Mesh node Cube.051
+04:17:32 | INFO: Blender create Mesh node Cube.052
+04:17:32 | INFO: Blender create Mesh node Cube.053
+04:17:32 | INFO: Blender create Mesh node Cube.054
+04:17:32 | INFO: Blender create Mesh node Cube.055
+04:17:32 | INFO: Blender create Mesh node Cube.056
+04:17:32 | INFO: Blender create Mesh node Cube.057
+04:17:32 | INFO: Blender create Mesh node Cube.058
+04:17:32 | INFO: Blender create Mesh node Cube.059
+04:17:32 | INFO: Blender create Mesh node Cube.060
+04:17:32 | INFO: Blender create Mesh node Cube.061
+04:17:32 | INFO: Blender create Mesh node Cube.062
+04:17:32 | INFO: Blender create Mesh node Cube.063
+04:17:32 | INFO: Blender create Mesh node Cube.064
+04:17:32 | INFO: Blender create Mesh node Cube.065
+04:17:32 | INFO: Blender create Mesh node Cube.066
+04:17:32 | INFO: Blender create Mesh node Cube.067
+04:17:32 | INFO: Blender create Mesh node Cube.068
+04:17:32 | INFO: Blender create Mesh node Cube.069
+04:17:32 | INFO: Blender create Mesh node Cube.070
+04:17:32 | INFO: Blender create Mesh node Cube.071
+04:17:32 | INFO: Blender create Mesh node Cylinder
+04:17:32 | INFO: Blender create Mesh node Cylinder.001
+04:17:32 | INFO: Blender create Mesh node Cylinder.002
+04:17:32 | INFO: Blender create Mesh node Cylinder.003
+04:17:32 | INFO: Blender create Mesh node Cylinder.004
+04:17:32 | INFO: Blender create Mesh node Cylinder.005
+04:17:32 | INFO: Blender create Mesh node Cylinder.006
+04:17:32 | INFO: Blender create Mesh node Cylinder.007
+04:17:32 | INFO: Blender create Mesh node Cylinder.008
+04:17:32 | INFO: Blender create Mesh node Cylinder.009
+04:17:32 | INFO: Blender create Mesh node Cylinder.010
+04:17:32 | INFO: Blender create Mesh node Cylinder.011
+04:17:32 | INFO: Blender create Mesh node Cube.072
+04:17:32 | INFO: Blender create Mesh node Cube.073
+04:17:32 | INFO: Blender create Mesh node Cube.074
+04:17:32 | INFO: Blender create Mesh node Cube.075
+04:17:32 | INFO: Blender create Mesh node Cube.076
+04:17:32 | INFO: Blender create Mesh node Cube.077
+04:17:32 | INFO: Blender create Mesh node Cube.078
+04:17:32 | INFO: Blender create Mesh node Cube.079
+04:17:32 | INFO: Blender create Mesh node Cube.080
+04:17:32 | INFO: Blender create Mesh node Cube.081
+04:17:32 | INFO: Blender create Mesh node Cube.082
+04:17:32 | INFO: Blender create Mesh node Cube.083
+04:17:32 | INFO: Blender create Mesh node Cube.084
+04:17:32 | INFO: Blender create Mesh node Cylinder.012
+04:17:32 | INFO: Blender create Mesh node Cylinder.013
+04:17:32 | INFO: Blender create Mesh node Cylinder.014
+04:17:32 | INFO: Blender create Mesh node Cylinder.015
+04:17:32 | INFO: Blender create Mesh node Cylinder.016
+04:17:32 | INFO: Blender create Mesh node Cylinder.017
+04:17:33 | INFO: Blender create Mesh node Cylinder.018
+04:17:33 | INFO: Blender create Mesh node Cylinder.019
+04:17:33 | INFO: Blender create Mesh node Cylinder.020
+04:17:33 | INFO: Blender create Mesh node Cylinder.021
+04:17:33 | INFO: Blender create Mesh node Cylinder.022
+04:17:33 | INFO: Blender create Mesh node Cylinder.023
+04:17:33 | INFO: Blender create Mesh node Cube.085
+04:17:33 | INFO: Blender create Mesh node Cube.086
+04:17:33 | INFO: Blender create Mesh node Cube.089
+04:17:33 | INFO: Blender create Mesh node Cube.087
+04:17:33 | INFO: Blender create Mesh node Cube.088
+04:17:33 | INFO: Blender create Mesh node Cube.090
+04:17:33 | INFO: Blender create Mesh node Cube.091
+04:17:33 | INFO: Blender create Mesh node Cube.092
+04:17:33 | INFO: Blender create Mesh node Cube.093
+04:17:33 | INFO: Blender create Mesh node Cube.094
+04:17:33 | INFO: Blender create Mesh node Cube.095
+04:17:33 | INFO: Blender create Mesh node Cube.096
+04:17:33 | INFO: Blender create Mesh node Cylinder.038
+04:17:33 | INFO: Blender create Mesh node Cylinder.039
+04:17:33 | INFO: Blender create Mesh node Cylinder.040
+04:17:33 | INFO: Blender create Mesh node Cylinder.025
+04:17:33 | INFO: Blender create Mesh node Cylinder.027
+04:17:33 | INFO: Blender create Mesh node Cylinder.032
+04:17:33 | INFO: Blender create Mesh node Cylinder.034
+04:17:33 | INFO: Blender create Mesh node Cube.109
+04:17:33 | INFO: Blender create Mesh node Cube.123
+04:17:33 | INFO: Blender create Mesh node Cube.110
+04:17:33 | INFO: Blender create Mesh node Cylinder.028
+04:17:33 | INFO: Blender create Mesh node Cylinder.035
+04:17:33 | INFO: Blender create Mesh node Cube.124
+04:17:33 | INFO: Blender create Mesh node Cylinder.030
+04:17:33 | INFO: Blender create Mesh node Cylinder.037
+04:17:33 | INFO: Blender create Mesh node Cube.097
+04:17:33 | INFO: Blender create Mesh node Cube.098
+04:17:33 | INFO: Blender create Mesh node Cube.099
+04:17:33 | INFO: Blender create Mesh node Cube.100
+04:17:33 | INFO: Blender create Mesh node Cube.101
+04:17:33 | INFO: Blender create Mesh node Cube.102
+04:17:33 | INFO: Blender create Mesh node Cube.103
+04:17:33 | INFO: Blender create Mesh node Cube.104
+04:17:33 | INFO: Blender create Mesh node Cube.105
+04:17:33 | INFO: Blender create Mesh node Cube.106
+04:17:33 | INFO: Blender create Mesh node Cube.107
+04:17:33 | INFO: Blender create Mesh node Cube.108
+04:17:33 | INFO: Blender create Mesh node Cube.111
+04:17:33 | INFO: Blender create Mesh node Cube.112
+04:17:33 | INFO: Blender create Mesh node Cube.113
+04:17:33 | INFO: Blender create Mesh node Cube.114
+04:17:33 | INFO: Blender create Mesh node Cube.115
+04:17:33 | INFO: Blender create Mesh node Cube.116
+04:17:33 | INFO: Blender create Mesh node Cube.117
+04:17:33 | INFO: Blender create Mesh node Cube.118
+04:17:33 | INFO: Blender create Mesh node Cube.119
+04:17:33 | INFO: Blender create Mesh node Cube.120
+04:17:33 | INFO: Blender create Mesh node Cube.121
+04:17:33 | INFO: Blender create Mesh node Cube.122
+04:17:33 | INFO: Blender create Mesh node Cylinder.024
+04:17:33 | INFO: Blender create Mesh node Cylinder.026
+04:17:33 | INFO: Blender create Mesh node Cylinder.031
+04:17:33 | INFO: Blender create Mesh node Cylinder.033
+04:17:33 | INFO: Blender create Mesh node Cylinder.029
+04:17:33 | INFO: Blender create Mesh node Cylinder.036
+04:17:33 | INFO: glTF import finished in 0.19s
+IMPORT /workspace/scratch/3b3d6b4caf67/room/assets/entry.glb 980232 172 4
+Pose 0 (0.0, -0.0, 0.0) (4.349999904632568, -5.360000133514404, -0.3199999928474426)
+Wall alpha 1.0
+Pose 56 (0.0, -0.0, 0.0) (4.610000133514404, -1.8300000429153442, 1.4600000381469727)
+Wall alpha 1.0
+Pose 105 (0.0, -0.0, -1.6057028770446777) (3.430000066757202, -1.4299999475479126, 1.6200000047683716)
+Wall alpha 1.0
+Pose 192 (0.0, -0.0, 0.0) (5.400000095367432, -6.099999904632568, 4.150000095367432)
+Wall alpha 0.0
+Final camera aim error degrees 0.0 FOV Y 36.00000100179127
+FBX version: 7400
+IMPORT /workspace/scratch/3b3d6b4caf67/room/art/entry.fbx 3492892 172 173
+Pose 2 (-1.6292067073209182e-07, -0.0, 0.0) (4.350000381469727, -5.360000133514404, -0.3200001120567322)
+Pose 58 (-1.6292067073209182e-07, -0.0, 0.0) (4.610000133514404, -1.8299999237060547, 1.459999918937683)
+Pose 107 (-2.65843800661969e-06, 5.855555329503659e-08, -1.6057028770446777) (3.429999828338623, -1.4299999475479126, 1.6200000047683716)
+Pose 194 (-1.6292067073209182e-07, -0.0, 0.0) (5.400000095367432, -6.099999904632568, 4.150000095367432)
+Final camera aim error degrees 0.0 FOV Y 36.00000100179127
+Blender 4.3.2
+Read blend: "/workspace/scratch/3b3d6b4caf67/room/art/entry.blend"
+
+Blender quit

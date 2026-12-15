@@ -1,0 +1,41 @@
+from session import *
+import time,json,sys
+name=sys.argv[1]
+w,h=(390,800) if name=='mobile' else (960,600)
+p=browser(w,h)
+p.on('console',lambda msg:print(msg.type,msg.text[:120]) if msg.type=='error' else None)
+p.route('https://**/*',lambda r:r.abort())
+p.goto(url+'?real&lq&shot&norender')
+def save(which):
+ p.screenshot(path='review/'+name+'-'+which+'.jpg',quality=90)
+def render(which):
+ p.evaluate("""()=>{const r=window.__room;for(let i=0;i<48;i++)r.ui.update(1/30);r.renderer.shadowMap.needsUpdate=true;r.renderer.render(r.scene,r.camera);r.ui.renderLive()}""")
+ save(which)
+print('initial bytes',p.evaluate('performance.getEntriesByType("navigation")[0].encodedBodySize'))
+save('career')
+t=time.time()
+p.locator('#visit').click()
+p.wait_for_function('document.body.classList.contains("entered")')
+print('seconds to entry (logic only)',time.time()-t)
+print('asset',p.evaluate('window.__room.scene.getObjectByName("AfterHoursInterior").children.length'))
+def key(s):
+ p.locator('#remote').get_by_text(s,exact=True).click(timeout=12000)
+ print('click',s)
+render('room')
+key('TV');render('tv')
+p.mouse.click(w/2,h/2)
+assert p.evaluate('!window.__room.audio.enabled');key('Play music');assert p.evaluate('window.__room.audio.enabled');key('Pause music');key('Back')
+key('Desk');key('Edge Finder')
+render('desk');print(p.locator('.soko-frame iframe,#reader').get_attribute('src'))
+key('Back');key('Night');p.wait_for_timeout(600)
+render('night')
+key('Shoot');render('hoop')
+p.mouse.move(w*.5,h*.78);p.mouse.down();p.mouse.move(w*.5,h*.28,steps=7);p.mouse.up();print('shot',p.locator('#court b').first.inner_text())
+p.keyboard.press('Escape');key('Kits');key('Away');key('Back')
+p.click('#tour-btn');p.locator('#remote button').last.click()
+key('Projects')
+p.emulate_media(reduced_motion='reduce')
+p.reload();p.wait_for_selector('#career');assert p.locator('#gl').count()==0
+print('entry GLB',p.evaluate("""async()=>{const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');let g=await new GLTFLoader().loadAsync('assets/entry.glb');return [g.cameras.length,g.animations.length,g.scene.children.length]}"""))
+print('PASS')
+b.close()
